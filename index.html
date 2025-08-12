@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Studio — Canvas Shop & Portfolio</title>
+  <meta name="description" content="Simple, elegant one-page site to showcase canvases for sale and a portfolio gallery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --card: #121214;
+      --muted: #a7a7ad;
+      --text: #f4f4f5;
+      --accent: #87e6c4;
+      --accent-2: #c7a4ff;
+      --radius: 16px;
+      --shadow: 0 10px 25px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#0b0b0c 0%,#121214 100%);color:var(--text);}
+    a{color:inherit}
+    .container{width:min(1100px,92vw);margin-inline:auto}
+    header{position:sticky;top:0;backdrop-filter:saturate(180%) blur(8px);background:rgba(11,11,12,.6);border-bottom:1px solid rgba(255,255,255,.06);z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+    .brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+    .nav a.button{padding:.6rem .9rem;border-radius:999px;border:1px solid rgba(255,255,255,.1);text-decoration:none}
+    .navlinks{display:flex;gap:18px;align-items:center}
+    .navlinks a{opacity:.9;text-decoration:none}
+    .navlinks a:hover{opacity:1}
+
+    .hero{padding:72px 0 36px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+    @media (max-width: 880px){.hero{grid-template-columns:1fr;}}
+    .hero h1{font-size:clamp(30px,5vw,52px);line-height:1.06;margin:0 0 10px}
+    .hero p{color:var(--muted);margin:0 0 22px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:13px;color:#dcdce0}
+    .hero-art{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+    .hero-art video{display:block;width:100%;height:auto;object-fit:cover}
+
+    section{padding:40px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}
+    .section-head h2{margin:0;font-size:clamp(22px,3.2vw,32px)}
+    .muted{color:var(--muted)}
+
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 20px}
+    .chip{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);padding:8px 12px;border-radius:999px;font-size:14px;cursor:pointer}
+    .chip.active{background:linear-gradient(135deg,rgba(135,230,196,.18),rgba(199,164,255,.18));border-color:rgba(255,255,255,.22)}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width: 880px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width: 560px){.grid{grid-template-columns:1fr}}
+
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .card img{width:100%;height:220px;object-fit:cover}
+    .card .body{padding:14px 14px 16px;display:flex;gap:12px;flex-direction:column}
+    .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#dcdce2}
+    .price{font-weight:700}
+    .pill{font-size:12px;padding:4px 8px;border:1px solid rgba(255,255,255,.1);border-radius:999px;color:#d1d1d6}
+    .card .title{font-weight:600}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:.7rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.12);text-decoration:none;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.04));color:#fff}
+    .btn:hover{transform:translateY(-1px)}
+
+    .masonry{columns:3 300px;column-gap:16px}
+    .shot{break-inside:avoid;border-radius:14px;overflow:hidden;margin:0 0 16px;border:1px solid rgba(255,255,255,.06);box-shadow:var(--shadow)}
+    .shot img{width:100%;height:auto;display:block}
+
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:92vw;max-height:82vh;border-radius:12px;box-shadow:var(--shadow)}
+
+    footer{padding:34px 0 60px;color:var(--muted);border-top:1px solid rgba(255,255,255,.06);margin-top:30px}
+    .foot{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    .social{display:flex;gap:10px}
+    .social a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.1);text-decoration:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot" aria-hidden="true"></span> Your Studio</div>
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#shop">Shop</a>
+        <a href="#portfolio">Portfolio</a>
+        <a class="button" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Gallery-grade canvas prints & select originals</h1>
+        <p>Hand-finished canvases and a curated portfolio. Free U.S. shipping over $100. Secure checkout via invoice.</p>
+        <div class="badges" aria-label="Highlights">
+          <span class="badge">Archival inks</span>
+          <span class="badge">Hand-stretched</span>
+          <span class="badge">32-point inspection</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <video autoplay muted loop playsinline poster="https://picsum.photos/id/1043/900/600">
+          <source src="hero.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </section>
+
+    <section id="shop" aria-labelledby="shop-title">
+      <div class="section-head">
+        <h2 id="shop-title">Canvases for Sale</h2>
+        <div class="muted">Tap a filter or buy to request an invoice.</div>
+      </div>
+      <div class="filters" role="tablist" aria-label="Filters">
+        <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="chip" data-filter="Small">Small</button>
+        <button class="chip" data-filter="Medium">Medium</button>
+        <button class="chip" data-filter="Large">Large</button>
+        <button class="chip" data-filter="Landscape">Landscape</button>
+        <button class="chip" data-filter="Abstract">Abstract</button>
+        <button class="chip" data-filter="Black & White">Black & White</button>
+      </div>
+      <div id="shop-grid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="portfolio" aria-labelledby="portfolio-title">
+      <div class="section-head">
+        <h2 id="portfolio-title">Portfolio</h2>
+        <div class="muted">Selected works — click to view larger.</div>
+      </div>
+      <div class="masonry" id="portfolio-grid"></div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="section-head">
+        <h2 id="contact-title">Contact</h2>
+        <div class="muted">Questions, commissions, or wholesale? Let’s talk.</div>
+      </div>
+      <div class="card" style="padding:18px">
+        <form id="contact-form" onsubmit="sendEmail(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <label> Name
+              <input required name="name" placeholder="Your name" style="width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0f0f11;color:#fff" />
+            </label>
+            <label> Email
+              <input required type="email" name="email" placeholder="you@example.com" style="width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0f0f11;color:#fff" />
+            </label>
+          </div>
+          <label style="display:block;margin-top:12px"> Message
+            <textarea required name="message" rows="5" placeholder="Tell me what you have in mind…" style="width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0f0f11;color:#fff"></textarea>
+          </label>
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+            <button class="btn" type="submit">Send</button>
+            <span class="muted" id="sent-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>© <span id="year"></span> Your Studio • All rights reserved.</div>
+      <div class="social">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="TikTok">TT</a>
+        <a href="#" aria-label="Facebook">FB</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" onclick="closeLightbox(event)">
+    <img alt="Enlarged artwork" id="lightbox-img" />
+  </div>
+
+  <script>
+    const SHOP_ITEMS = [
+      { id: 'sunset-boulevard', title: 'Sunset Boulevard', size: 'Small', theme: 'Landscape', price: 120, img: 'https://picsum.photos/id/1025/800/600', dimensions: '12×18 in' },
+      { id: 'nocturne-iv', title: 'Nocturne IV', size: 'Medium', theme: 'Abstract', price: 240, img: 'https://picsum.photos/id/1003/800/600', dimensions: '18×24 in' },
+      { id: 'desert-lines', title: 'Desert Lines', size: 'Large', theme: 'Black & White', price: 380, img: 'https://picsum.photos/id/1011/800/600', dimensions: '24×36 in' },
+      { id: 'saltair', title: 'Saltair', size: 'Large', theme: 'Landscape', price: 420, img: 'https://picsum.photos/id/1015/800/600', dimensions: '24×36 in' },
+      { id: 'lilac-dreams', title: 'Lilac Dreams', size: 'Small', theme: 'Abstract', price: 140, img: 'https://picsum.photos/id/1035/800/600', dimensions: '12×16 in' },
+      { id: 'urban-echo', title: 'Urban Echo', size: 'Medium', theme: 'Black & White', price: 260, img: 'https://picsum.photos/id/1012/800/600', dimensions: '18×24 in' }
+    ];
+
+    const PORTFOLIO = [
+      'https://picsum.photos/id/1016/1200/900',
+      'https://picsum.photos/id/1024/1200/900',
+      'https://picsum.photos/id/1036/1200/900',
+      'https://picsum.photos/id/1031/1200/900',
+      'https://picsum.photos/id/1042/1200/900',
+      'https://picsum.photos/id/1050/1200/900',
+      'https://picsum.photos/id/106/1200/900',
+      'https://picsum.photos/id/1080/1200/900',
+      'https://picsum.photos/id/1074/1200/900'
+    ];
+
+    const grid = document.getElementById('shop-grid');
+    function renderShop(filter='all'){
+      grid.innerHTML = '';
+      const items = SHOP_ITEMS.filter(i => filter==='all' || i.size===filter || i.theme===filter);
+      for(const item of items){
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <img loading="lazy" src="${item.img}" alt="${item.title} canvas" />
+          <div class="body">
+            <div class="meta">
+              <div class="title">${item.title}</div>
+              <span class="pill" title="${item.dimensions}">${item.size}</span>
+            </div>
+            <div class="meta">
+              <div class="muted">${item.dimensions} • ${item.theme}</div>
+              <div class="price">$${item.price}</div>
+            </div>
+            <a class="btn" href="mailto:you@studio.com?subject=Purchase%20inquiry:%20${encodeURIComponent(item.title)}&body=Hi!%20I%27d%20like%20to%20buy%20the%20${encodeURIComponent(item.title)}%20(${item.dimensions})." aria-label="Buy ${item.title}">Buy</a>
+          </div>`;
+        grid.appendChild(card);
+      }
+    }
+    renderShop();
+
+    document.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderShop(chip.dataset.filter || 'all');
+      })
+    })
+
+    const pGrid = document.getElementById('portfolio-grid');
+    PORTFOLIO.forEach(src => {
+      const fig = document.createElement('figure');
+      fig.className = 'shot';
+      fig.innerHTML = `<img loading="lazy" src="${src}" alt="Portfolio image" />`;
+      fig.addEventListener('click', () => openLightbox(src));
+      pGrid.appendChild(fig);
+    });
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    function openLightbox(src){ lbImg.src = src; lb.classList.add('open'); }
+    function closeLightbox(e){ if(e.target===lb) lb.classList.remove('open'); }
+    document.addEventListener('keydown', e => { if(e.key==='Escape') lb.classList.remove('open'); });
+
+    function sendEmail(e){
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      const mailto = `mailto:you@studio.com?subject=${encodeURIComponent('Inquiry from '+data.name)}&body=${encodeURIComponent(data.message + '\n\n— ' + data.name + ' (' + data.email + ')')}`;
+      window.location.href = mailto;
+      document.getElementById('sent-status').textContent = 'Opening your email app…';
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
